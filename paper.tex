@@ -96,9 +96,12 @@ Let $P \succ 0$ be the unique stabilizing solution of $A^\top P + P A - P S P + 
 \begin{enumerate}
   \item[(a)] \textbf{Eigenvalue sandwich.} Every eigenvalue of $P$ obeys
   \begin{equation}
-    p_{\mathrm{lb}} := \phi\bigl(\mu_{\min}(A),\, \lambda_{\max}(S),\, \lambda_{\min}(Q)\bigr)
-    \;\le\; \lambda_{\min}(P) \;\le\; \lambda_{\max}(P)
+  \begin{aligned}
+    p_{\mathrm{lb}} &:= \phi\bigl(\mu_{\min}(A),\, \lambda_{\max}(S),\, \lambda_{\min}(Q)\bigr)
+    \;\le\; \lambda_{\min}(P) \\
+    &\le\; \lambda_{\max}(P)
     \;\le\; \phi\bigl(\mu_{\max}(A),\, \lambda_{\min}(S),\, \lambda_{\max}(Q)\bigr) =: p_{\mathrm{ub}}.
+  \end{aligned}
     \label{eq:care_eigs}
   \end{equation}
   \item[(b)] \textbf{Coupled trace-inverse sandwich.} When $S = s I$ and $Q = q I$ ($s, q > 0$), $s\Tr(P) - q\Tr(P^{-1}) = 2\Tr(A)$ identically, and
@@ -241,7 +244,7 @@ Each theorem operates within transparent structural boundaries:
 \end{enumerate}
 
 \section*{Reproducibility and Code Availability}
-The complete deterministic verification suite (Python code, \texttt{pytest} suite, figure scripts, and \texttt{results.json}) is publicly available under the MIT License at:
+The complete deterministic verification suite (Python code, \texttt{pytest} tests, figure scripts, and \texttt{results.json}) is available under the MIT License at:
 \par\noindent\url{https://github.com/lluiseriksson/dynamical-lyapunov-riccati-floquet}.
 
 \begin{thebibliography}{10}
