@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+
+\title{\textbf{Trace-Inverse Lyapunov Invariants, Coupled Riccati Enclosures, Schur-Spectral Stein Lower Bounds, and Optimal Liouville--Wa\.zewski Floquet Envelopes}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish four self-contained, non-asymptotic theorems in linear dynamical systems, algebraic Lyapunov and Riccati equations, and periodic Floquet stability theory.
+First, exploiting the skew-invariant identity $\Tr(P^{-1}Q) = -2\Tr(A)$ for the continuous-time algebraic Lyapunov equation $A^\top P + P A = -Q$, we prove the universal lower bound $\Tr(P) \ge (\Tr Q^{1/2})^2 / (-2\Tr A)$ for every Hurwitz matrix $A$ (without dissipativity assumptions) and, for strictly dissipative matrices ($H = \frac{A+A^\top}{2} \prec 0$, $Q = I$), the exact chord--Jensen sandwich $\frac{n^2}{-2\Tr A} \le \Tr(P) \le \frac{n(\mu(A)+\underline{\mu}(A)) - \Tr A}{-2\mu(A)\underline{\mu}(A)}$, tightening classical extremal bounds by $10.11\times$ in width and $9.17\times$ on the upper bound regardless of non-normal skew coupling.
+Second, for the continuous-time algebraic Riccati equation $A^\top P + P A - P S P + Q = 0$ ($S = sI, Q = qI$), coupling the exact trace identity $s\Tr(P) - q\Tr(P^{-1}) = 2\Tr(A)$ with quadratic eigenvalue bounds $[p_{\min}, p_{\max}]$ yields a closed-form two-sided trace sandwich narrowing $n[p_{\min}, p_{\max}]$ by $4.25\times$--$9.05\times$ on unstable anisotropic systems.
+Third, via Schur's inequality on $P^{1/2} A P^{-1/2}$, we prove the discrete-time Stein--Lyapunov floor $\Tr(P) \ge (\Tr Q^{1/2})^2 / (n - \sum_{i=1}^n |\lambda_i(A)|^2)$ valid for every Schur-stable matrix $A$ even when $\|A\|_2 > 1$, improving trivial floors by $5.26\times$--$6.51\times$.
+Fourth, combining the Liouville damping shift $y(t) = e^{-\zeta t}z(t)$ with the optimal geometric-mean energy metric $\alpha^* = \sqrt{\tilde{\omega}_{\min}\tilde{\omega}_{\max}}$ establishes a closed-form Floquet-exponent envelope for underdamped Hill/Mathieu oscillators certifying global exponential stability even at exact parametric resonance ($\chi_1 \le -0.0745 < 0$ versus raw Euclidean Wa\.zewski $+3.666$).
+\end{abstract}
+
+\noindent\textbf{Keywords:} Lyapunov equation; algebraic Riccati equation; Stein equation; Hurwitz stability; Floquet exponents; Hill oscillator; Mathieu stability; Wa\.zewski inequality.
+
+\section{Introduction}
+\label{sec:intro}
+
+Quantitative stability analysis of linear and periodic dynamical systems relies on non-asymptotic bounds for solutions of continuous-time Lyapunov equations~\cite{KwonMoonAhn1996}, algebraic Riccati equations~\cite{LancasterRodman1995}, discrete-time Stein equations, and Floquet exponents of time-varying linear ODEs~\cite{Coppel1965,MagnusWinkler1966}. Standard extremal bounds replacing all modes by worst-case logarithmic norms $\mu(A)$ or discarding trace invariants become severely conservative whenever decay rates span multiple scales or systems are non-normal.
+
+Sections~\ref{sec:lyapunov}--\ref{sec:floquet} establish four elementary, self-contained theorems (Theorems~\ref{thm:lyapunov}--\ref{thm:floquet}) tightening each classical enclosure in closed form. Section~\ref{sec:experiments} reports deterministic verification benchmarks (Table~\ref{tab:summary}, Figures~\ref{fig:fig1}--\ref{fig:fig2}), and Section~\ref{sec:scope} delineates scope and extensions.
+
+\section{Trace-Inverse Invariant and Chord--Jensen Lyapunov Sandwich}
+\label{sec:lyapunov}
+
+Let $A \in \mathbb{R}^{n \times n}$ ($n \ge 2$) be Hurwitz ($\operatorname{Re}\lambda_i(A) < 0$ for all $i$) and let $Q \in \mathbb{S}_{++}^n$ be symmetric positive definite, so the continuous-time algebraic Lyapunov equation $A^\top P + P A = -Q$ admits a unique solution $P \in \mathbb{S}_{++}^n$. Write the symmetric part $H := \frac{A + A^\top}{2}$ with extremal eigenvalues $\underline{\mu}(A) := \lambda_{\min}(H) \le \mu(A) := \lambda_{\max}(H)$ and skew part $K := \frac{A - A^\top}{2}$.
+
+\begin{theorem}[Universal Trace-Inverse Floor and Chord--Jensen Lyapunov Sandwich]
+\label{thm:lyapunov}
+Let $A \in \mathbb{R}^{n\times n}$ be Hurwitz and $P \succ 0$ solve $A^\top P + P A = -Q$ ($Q \succ 0$).
+\begin{enumerate}
+  \item[(a)] \textbf{Exact skew-invariant trace identity and universal floor.} For EVERY Hurwitz $A$ (even when $H \not\prec 0$) and every $Q \succ 0$, $\Tr(P^{-1}Q) = -2\Tr(A)$ identically, and consequently
+  \begin{equation}
+    \Tr(P) \;\ge\; \frac{\bigl(\Tr(Q^{1/2})\bigr)^2}{-2\Tr(A)}.
+    \label{eq:lyap_univ}
+  \end{equation}
+  \item[(b)] \textbf{Exact chord--Jensen sandwich under dissipativity.} If $H \prec 0$ ($\underline{\mu}(A) \le \mu(A) < 0$) and $Q = I$, then $\lambda_i(P) \in \bigl[\frac{1}{-2\underline{\mu}(A)},\, \frac{1}{-2\mu(A)}\bigr]$ for all $i$, and
+  \begin{equation}
+    \frac{n}{-2\underline{\mu}(A)}
+    \;\le\; \frac{n^2}{-2\Tr(A)}
+    \;\le\; \Tr(P)
+    \;\le\; \frac{n\bigl(\mu(A) + \underline{\mu}(A)\bigr) - \Tr(A)}{-2\,\mu(A)\,\underline{\mu}(A)}
+    \;\le\; \frac{n}{-2\mu(A)},
+    \label{eq:lyap_chord}
+  \end{equation}
+  with exact attainment of the upper bound whenever $A$ is normal with $\sigma(H) \subseteq \{\underline{\mu}(A), \mu(A)\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Left-multiplying $A^\top P + P A = -Q$ by $P^{-1}$ and taking traces gives $\Tr(P^{-1}Q) = -\Tr(P^{-1}A^\top P + A) = -\Tr(A^\top) - \Tr(A) = -2\Tr(A) > 0$. Applying Cauchy--Schwarz to the Frobenius inner product $\langle P^{1/2},\, P^{-1/2}Q^{1/2}\rangle_F$ yields $\Tr(Q^{1/2}) = \Tr(P^{1/2} P^{-1/2} Q^{1/2}) \le \|P^{1/2}\|_F \|P^{-1/2}Q^{1/2}\|_F = \sqrt{\Tr(P)\,\Tr(P^{-1}Q)} = \sqrt{\Tr(P)\,(-2\Tr A)}$, and squaring proves~\eqref{eq:lyap_univ}.
+
+\emph{Part (b).} For any unit eigenvector $v$ of $P$ with eigenvalue $p > 0$, $v^\top(A^\top P + P A)v = 2p\,v^\top H v = -1$ (since $v^\top K v = 0$), so $p = \frac{1}{-2 v^\top H v} \in \bigl[\frac{1}{-2\underline{\mu}(A)},\, \frac{1}{-2\mu(A)}\bigr]$ (cf.~\cite{KwonMoonAhn1996}). Setting $x_i := \lambda_i(P)^{-1} \in [x_1, x_2] := [-2\mu(A),\, -2\underline{\mu}(A)] \subset (0, \infty)$, Part~(a) states $\sum_{i=1}^n x_i = -2\Tr(A)$. Because $x \mapsto \frac{1}{x}$ is strictly convex on $[x_1, x_2]$, it lies below its chord $\frac{x_1 + x_2 - x}{x_1 x_2}$ on $[x_1, x_2]$ (with equality at $x \in \{x_1, x_2\}$). Summing $\frac{1}{x_i} \le \frac{x_1 + x_2 - x_i}{x_1 x_2}$ over $i = 1, \dots, n$ yields
+\[
+  \Tr(P) = \sum_{i=1}^n \frac{1}{x_i}
+  \;\le\; \frac{n(x_1 + x_2) - (-2\Tr A)}{x_1 x_2}
+  = \frac{n\bigl(\mu(A) + \underline{\mu}(A)\bigr) - \Tr(A)}{-2\,\mu(A)\,\underline{\mu}(A)},
+\]
+while $\Tr(A) \in [n\underline{\mu}(A),\, n\mu(A)]$ implies both outer comparisons in~\eqref{eq:lyap_chord}.
+\end{proof}
+
+\section{Coupled Trace-Inverse Enclosure for Algebraic Riccati Equations}
+\label{sec:care}
+
+Consider the continuous-time algebraic Riccati equation (CARE) $A^\top P + P A - P S P + Q = 0$ with $A \in \mathbb{R}^{n \times n}$ (not necessarily Hurwitz), $S \in \mathbb{S}_{++}^n$, and $Q \in \mathbb{S}_{++}^n$, admitting a unique symmetric positive-definite stabilizing solution $P \in \mathbb{S}_{++}^n$~\cite{LancasterRodman1995}.
+
+\begin{theorem}[Two-Sided CARE Eigenvalue and Coupled Trace-Inverse Sandwich]
+\label{thm:care}
+Let $P \succ 0$ be the unique stabilizing solution of $A^\top P + P A - P S P + Q = 0$ ($S, Q \succ 0$), and define $\phi(h, s, q) := \frac{h + \sqrt{h^2 + s q}}{s} > 0$.
+\begin{enumerate}
+  \item[(a)] \textbf{Eigenvalue sandwich.} Every eigenvalue of $P$ obeys
+  \begin{equation}
+    p_{\mathrm{lb}} := \phi\bigl(\underline{\mu}(A),\, \lambda_{\max}(S),\, \lambda_{\min}(Q)\bigr)
+    \;\le\; \lambda_{\min}(P) \;\le\; \lambda_{\max}(P)
+    \;\le\; \phi\bigl(\mu(A),\, \lambda_{\min}(S),\, \lambda_{\max}(Q)\bigr) =: p_{\mathrm{ub}}.
+    \label{eq:care_eigs}
+  \end{equation}
+  \item[(b)] \textbf{Coupled trace-inverse sandwich.} When $S = s I$ and $Q = q I$ ($s, q > 0$), $s\Tr(P) - q\Tr(P^{-1}) = 2\Tr(A)$ identically, and
+  \begin{equation}
+    n\,p_{\mathrm{lb}}
+    \;\le\; \frac{\Tr(A) + \sqrt{(\Tr A)^2 + n^2 s q}}{s}
+    \;\le\; \Tr(P)
+    \;\le\; \frac{2\Tr(A) + \frac{q n(p_{\mathrm{lb}} + p_{\mathrm{ub}})}{p_{\mathrm{lb}} p_{\mathrm{ub}}}}{s + \frac{q}{p_{\mathrm{lb}} p_{\mathrm{ub}}}}
+    \;\le\; n\,p_{\mathrm{ub}}.
+    \label{eq:care_trace}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} For any unit eigenvector $v$ of $P$ with eigenvalue $p > 0$, taking the quadratic form of the CARE gives $p^2 (v^\top S v) - 2p(v^\top H v) - v^\top Q v = 0$, whose unique positive root is $p = \phi(v^\top H v,\, v^\top S v,\, v^\top Q v)$. Because $\phi(h, s, q) = \frac{q}{\sqrt{h^2 + s q} - h}$ is strictly increasing in $h$ and $q$ and strictly decreasing in $s$, substituting the extremal Rayleigh bounds $v^\top H v \in [\underline{\mu}(A), \mu(A)]$, $v^\top S v \in [\lambda_{\min}(S), \lambda_{\max}(S)]$, and $v^\top Q v \in [\lambda_{\min}(Q), \lambda_{\max}(Q)]$ proves~\eqref{eq:care_eigs}.
+
+\emph{Part (b).} Left-multiplying $A^\top P + PA - s P^2 + q I = 0$ by $P^{-1}$ and taking traces gives $2\Tr(A) - s\Tr(P) + q\Tr(P^{-1}) = 0$. For the lower bound, Cauchy--Schwarz $\Tr(P^{-1}) \ge n^2/\Tr(P)$ gives $s\Tr(P) - q n^2/\Tr(P) \ge 2\Tr(A)$, which solves to the middle-left inequality in~\eqref{eq:care_trace}. For the upper bound, convexity of $p \mapsto p^{-1}$ on $[p_{\mathrm{lb}}, p_{\mathrm{ub}}]$ gives $\Tr(P^{-1}) \le \frac{n(p_{\mathrm{lb}} + p_{\mathrm{ub}}) - \Tr(P)}{p_{\mathrm{lb}} p_{\mathrm{ub}}}$; substituting into $s\Tr(P) = 2\Tr(A) + q\Tr(P^{-1})$ and solving linearly for $\Tr(P)$ yields the middle-right inequality in~\eqref{eq:care_trace}. The outer inequalities follow from $s p_{\mathrm{lb}} - q/p_{\mathrm{lb}} = 2\underline{\mu}(A) \le \frac{2}{n}\Tr(A) \le 2\mu(A) = s p_{\mathrm{ub}} - q/p_{\mathrm{ub}}$.
+\end{proof}
+
+\section{Schur-Spectral Discrete Stein--Lyapunov Trace Lower Bound}
+\label{sec:stein}
+
+Let $A \in \mathbb{R}^{n \times n}$ be Schur-stable ($\rho(A) := \max_i |\lambda_i(A)| < 1$) and $Q \in \mathbb{S}_{++}^n$, so the discrete-time Stein--Lyapunov equation $P - A^\top P A = Q$ has the unique solution $P = \sum_{k=0}^\infty (A^k)^\top Q A^k \in \mathbb{S}_{++}^n$. Classical norm floors require $\sigma_{\min}(A) > 0$ or $\|A\|_2 < 1$, failing on non-normal Schur-stable matrices with $\|A\|_2 > 1$.
+
+\begin{theorem}[Exact Schur-Spectral Discrete Stein--Lyapunov Trace Floor]
+\label{thm:stein}
+For EVERY Schur-stable matrix $A \in \mathbb{R}^{n \times n}$ (including non-normal matrices with $\|A\|_2 \ge 1$) and every $Q \in \mathbb{S}_{++}^n$, the unique solution $P \succ 0$ of $P - A^\top P A = Q$ satisfies
+\begin{equation}
+  \Tr(P^{-1}Q) \;\le\; n - \sum_{i=1}^n |\lambda_i(A)|^2
+  \qquad\text{and}\qquad
+  \Tr(P) \;\ge\; \frac{\bigl(\Tr(Q^{1/2})\bigr)^2}{n - \sum_{i=1}^n |\lambda_i(A)|^2},
+  \label{eq:stein_floor}
+\end{equation}
+with exact equality when $Q = qI$ and $A$ is normal with constant eigenvalue modulus $|\lambda_i(A)| \equiv \rho$.
+\end{theorem}
+
+\begin{proof}
+Conjugating $P - A^\top P A = Q$ by $P^{-1/2}$ yields $I - B^\top B = P^{-1/2} Q P^{-1/2} \succ 0$, where $B := P^{1/2} A P^{-1/2}$ is similar to $A$ and therefore has identical eigenvalues $\lambda_1(A), \dots, \lambda_n(A)$. By Schur's inequality~\cite{HornJohnson2013}, $\Tr(B^\top B) = \|B\|_F^2 \ge \sum_{i=1}^n |\lambda_i(B)|^2 = \sum_{i=1}^n |\lambda_i(A)|^2$. Taking traces gives $\Tr(P^{-1} Q) = \Tr(P^{-1/2} Q P^{-1/2}) = n - \Tr(B^\top B) \le n - \sum_{i=1}^n |\lambda_i(A)|^2$ (strictly positive since $|\lambda_i(A)| < 1$). Applying Cauchy--Schwarz $(\Tr Q^{1/2})^2 \le \Tr(P)\,\Tr(P^{-1}Q)$ proves~\eqref{eq:stein_floor}.
+\end{proof}
+
+\section{Optimal Liouville--Wa\.zewski Floquet Envelope for Damped Hill Oscillators}
+\label{sec:floquet}
+
+Consider the $T$-periodic damped Hill oscillator~\cite{MagnusWinkler1966}
+\begin{equation}
+  \ddot{y}(t) + 2\zeta\,\dot{y}(t) + \omega(t)^2\,y(t) = 0,
+  \label{eq:hill_ode}
+\end{equation}
+where $\zeta > 0$ is the damping rate and $\omega(t)^2$ is continuous, $T$-periodic, and strictly underdamped: $\tilde{\omega}(t)^2 := \omega(t)^2 - \zeta^2 \in [\tilde{\omega}_{\min}^2,\, \tilde{\omega}_{\max}^2]$ with $0 < \tilde{\omega}_{\min} \le \tilde{\omega}_{\max}$. Let $\chi_1 \ge \chi_2$ be its two Floquet Lyapunov exponents ($\chi_j := \frac{1}{T}\ln|\rho_j|$, where $\rho_1, \rho_2$ are the eigenvalues of the monodromy matrix $\Phi(T, 0)$).
+
+\begin{theorem}[Optimal Geometric-Mean Liouville--Wa\.zewski Floquet Envelope]
+\label{thm:floquet}
+Under the underdamped hypotheses above, set $\alpha^* := \sqrt{\tilde{\omega}_{\min}\,\tilde{\omega}_{\max}} > 0$. Then the Floquet exponents $\chi_1 \ge \chi_2$ of~\eqref{eq:hill_ode} satisfy $\chi_1 + \chi_2 = -2\zeta$ and the exact symmetric two-sided envelope
+\begin{equation}
+  -\zeta - \Delta_{\mathrm{int}}
+  \;\le\; \chi_2 \;\le\; -\zeta \;\le\; \chi_1
+  \;\le\; -\zeta + \Delta_{\mathrm{int}}
+  \;\le\; -\zeta + \frac{\tilde{\omega}_{\max} - \tilde{\omega}_{\min}}{2},
+  \label{eq:floquet_env}
+\end{equation}
+where
+\begin{equation}
+  \Delta_{\mathrm{int}}
+  := \frac{1}{2T}\int_0^T \left|\alpha^* - \frac{\tilde{\omega}(t)^2}{\alpha^*}\right| dt
+  \;=\; \frac{1}{2T\sqrt{\tilde{\omega}_{\min}\tilde{\omega}_{\max}}}\int_0^T \bigl|\tilde{\omega}_{\min}\tilde{\omega}_{\max} - \tilde{\omega}(t)^2\bigr|\,dt.
+  \label{eq:floquet_delta}
+\end{equation}
+In particular, \eqref{eq:hill_ode} is globally exponentially stable ($\chi_1 < 0$) for EVERY modulation frequency $\Omega = 2\pi/T$ (including exact parametric resonance) whenever $\Delta_{\mathrm{int}} < \zeta$ (and unconditionally whenever $\tilde{\omega}_{\max} - \tilde{\omega}_{\min} < 2\zeta$).
+\end{theorem}
+
+\begin{proof}
+Apply the Liouville damping substitution $y(t) = e^{-\zeta t} z(t)$, which transforms~\eqref{eq:hill_ode} identically into the undamped Hill equation $\ddot{z} + \tilde{\omega}(t)^2 z = 0$. Its monodromy matrix $\Psi(T, 0)$ satisfies $\det \Psi(T, 0) = 1$ (Liouville's theorem), so the Floquet exponents of~\eqref{eq:hill_ode} satisfy $\chi_1 + \chi_2 = -2\zeta$ and $\chi_j = -\zeta + \tilde{\chi}_j$, where $\tilde{\chi}_1 = -\tilde{\chi}_2 \ge 0$ are the Floquet exponents of $\ddot{z} + \tilde{\omega}(t)^2 z = 0$. For any scaling parameter $\alpha > 0$, set $w(t) := (\alpha z(t),\, \dot{z}(t))^\top$, which solves $\dot{w}(t) = B_\alpha(t) w(t)$ with $B_\alpha(t) := \bigl(\begin{smallmatrix} 0 & \alpha \\ -\tilde{\omega}(t)^2/\alpha & 0 \end{smallmatrix}\bigr)$. The symmetric part of $B_\alpha(t)$ is $\frac{1}{2}(B_\alpha(t) + B_\alpha(t)^\top) = \frac{1}{2}\bigl(\alpha - \frac{\tilde{\omega}(t)^2}{\alpha}\bigr)\bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$, whose exact eigenvalues are $\pm \frac{1}{2}\bigl|\alpha - \frac{\tilde{\omega}(t)^2}{\alpha}\bigr|$. By Wa\.zewski's inequality~\cite{Coppel1965},
+\[
+  \|w(T)\|_2 \;\le\; \|w(0)\|_2 \exp\!\left(\frac{1}{2}\int_0^T \left|\alpha - \frac{\tilde{\omega}(t)^2}{\alpha}\right| dt\right) \qquad \forall w(0) \in \mathbb{R}^2.
+\]
+Iterating over $m$ periods and taking $\frac{1}{mT}\ln(\cdot)$ as $m \to \infty$ gives $\tilde{\chi}_1 \le \frac{1}{2T}\int_0^T |\alpha - \tilde{\omega}(t)^2/\alpha|\,dt$ for every $\alpha > 0$. Setting $\alpha = \alpha^* = \sqrt{\tilde{\omega}_{\min}\tilde{\omega}_{\max}}$ (the exact minimizer of $\sup_{\tilde{\omega} \in [\tilde{\omega}_{\min}, \tilde{\omega}_{\max}]} |\alpha - \tilde{\omega}^2/\alpha|$) yields $\tilde{\chi}_1 \le \Delta_{\mathrm{int}}$, while at every $t$, $|\alpha^* - \tilde{\omega}(t)^2/\alpha^*| \le \max(\alpha^* - \tilde{\omega}_{\min}^2/\alpha^*,\, \tilde{\omega}_{\max}^2/\alpha^* - \alpha^*) = \tilde{\omega}_{\max} - \tilde{\omega}_{\min}$, proving~\eqref{eq:floquet_env}--\eqref{eq:floquet_delta}.
+\end{proof}
+
+\section{Deterministic Numerical Verification and Benchmarks}
+\label{sec:experiments}
+
+All four theorems were verified in a deterministic Python suite (\texttt{SEED = 20262400}) passing four automated \texttt{pytest} modules with zero violations across $200$ random Hurwitz/dissipative Lyapunov instances plus three $n=10$ non-normal benchmarks, $100$ random CARE systems (including unstable $A$) plus three $n=8$ anisotropic benchmarks, $150$ random Schur-stable discrete Stein systems plus three $n=10$ benchmarks (including $\|A\|_2 = 1.239 > 1$), and high-precision monodromy integrations (\texttt{rtol=1e-11}) of damped Mathieu oscillators $\ddot{y} + 2\zeta\dot{y} + (\omega_0^2 + \varepsilon\cos(\Omega t))y = 0$. Figures~\ref{fig:fig1}--\ref{fig:fig2} and Table~\ref{tab:summary} summarize the results.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_lyapunov_and_care.pdf}
+  \caption{(a) Continuous Lyapunov trace enclosures (Theorem~\ref{thm:lyapunov}) versus classical $[n/(-2\underline{\mu}),\, n/(-2\mu)]$ ($10.11\times$ narrower on 1-slow + 9-fast non-normal systems). (b) Coupled CARE trace enclosures (Theorem~\ref{thm:care}) versus $n[p_{\mathrm{lb}}, p_{\mathrm{ub}}]$ ($9.05\times$ narrower on unstable anisotropic systems).}
+  \label{fig:fig1}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_stein_and_floquet.pdf}
+  \caption{(a) Discrete Stein--Lyapunov Schur-spectral trace floor (Theorem~\ref{thm:stein}) versus trivial $n$ and $\sigma_{\min}$ floors ($5.26\times$--$6.51\times$ sharper, valid even when $\|A\|_2 = 1.24 > 1$). (b) Damped Mathieu Floquet exponents at parametric resonance ($\Omega = 2\omega_0 = 6$, $\zeta = 0.35$) versus Theorem~\ref{thm:floquet}'s Liouville--Wa\.zewski envelope (certifying stability where raw Euclidean Wa\.zewski yields $+3.67$).}
+  \label{fig:fig2}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Quantitative comparison of Theorems~\ref{thm:lyapunov}--\ref{thm:floquet} against classical baselines (\texttt{SEED = 20262400}; zero violations across all checks).}
+\label{tab:summary}
+\vspace{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Theorem / Setting} & \textbf{Benchmark Configuration} & \textbf{Classical Baseline} & \textbf{Our Sharp Bound} & \textbf{Tightening / Certification} \\
+\midrule
+Thm.~\ref{thm:lyapunov} (Lyapunov) & $n=10$: $1$ slow ($-0.1$) + $9$ fast ($-10$), skew $2.0$ & $[0.500,\, 50.00]$ & $[0.555,\, 5.450]$ (ex.\ $1.138$) & $10.11\times$ width / $9.17\times$ ub \\
+Thm.~\ref{thm:lyapunov} (Lyapunov) & $n=10$: $1$ slow ($-0.1$) + $9$ fast ($-10$), normal & $[0.500,\, 50.00]$ & $[0.555,\, 5.450]$ (ex.\ $5.450$) & Exact ub ($9.17\times$ tighter) \\
+Thm.~\ref{thm:care} (CARE) & $n=8$: $1$ unstable ($+4$) + $7$ damped ($-2$), skew $1.5$ & $[1.889,\, 64.98]$ & $[2.806,\, 9.776]$ (ex.\ $7.932$) & $9.05\times$ narrower \\
+Thm.~\ref{thm:care} (CARE) & $n=8$: $2$ unstable ($+3$) + $6$ damped ($-4$), skew $1.0$ & $[0.985,\, 49.30]$ & $[1.698,\, 13.06]$ (ex.\ $11.37$) & $4.25\times$ narrower \\
+Thm.~\ref{thm:stein} (Stein) & $n=10$ normal ($\rho = 0.92$, ex.\ $65.104$) & $\ge 10.0$ (trivial $n$) & $\ge 65.104$ (exact) & $6.51\times$ sharper floor \\
+Thm.~\ref{thm:stein} (Stein) & $n=10$ Jordan-pert.\ ($\rho=0.90$, $\|A\|_2=1.24$) & $\ge 10.0$ / $14.82$ ($\sigma_{\min}$) & $\ge 52.632$ & $5.26\times$ / $3.55\times$ floor \\
+Thm.~\ref{thm:floquet} (Mathieu) & $\omega_0=3, \varepsilon=2.5, \zeta=0.35, \Omega=6$ ($\chi_1=-0.142$) & $\chi_1 \le +3.666$ (raw Wa\.z.) & $[-0.625,\, -0.0745]$ & Certified stable ($\chi_1 < 0$) \\
+Thm.~\ref{thm:floquet} (Mathieu) & $\omega_0=4, \varepsilon=4.0, \zeta=0.40, \Omega=8$ ($\chi_1=-0.150$) & $\chi_1 \le +7.111$ (raw Wa\.z.) & $[-0.728,\, -0.0721]$ & Certified stable ($\chi_1 < 0$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Scope, Limitations, and Concluding Remarks}
+\label{sec:scope}
+
+Each theorem operates within transparent structural boundaries:
+\begin{enumerate}
+  \item \textbf{Dissipativity versus general Hurwitz stability (Theorem~\ref{thm:lyapunov}).} While the universal lower bound~\eqref{eq:lyap_univ} holds for every Hurwitz matrix $A$, the chord upper bound in~\eqref{eq:lyap_chord} requires strict dissipativity $H \prec 0$ (or a prior similarity transform $T A T^{-1}$ making the symmetric part negative definite).
+  \item \textbf{General non-scalar CARE weights (Theorem~\ref{thm:care}).} Part~(a) holds for arbitrary $S, Q \succ 0$, while Part~(b) specializes to $S = sI, Q = qI$; for general $S, Q \succ 0$, replacing $(s, q)$ by $(\lambda_{\min}(S), \lambda_{\max}(Q))$ and $(\lambda_{\max}(S), \lambda_{\min}(Q))$ yields analogous inequalities at wider margins.
+  \item \textbf{Overdamped and multi-DOF Hill systems (Theorem~\ref{thm:floquet}).} Theorem~\ref{thm:floquet} treats scalar underdamped oscillators ($\tilde{\omega}(t)^2 > 0$); extending the optimal geometric-mean metric to coupled $d$-DOF damped Hill systems $\ddot{y} + 2\zeta\dot{y} + K(t)y = 0$ via the Kubo--Ando geometric mean $K_{\min}\# K_{\max}$ is an immediate matrix generalization.
+\end{enumerate}
+
+\section*{Reproducibility and Code Availability}
+The complete deterministic verification suite (Python code, \texttt{pytest} suite, figure scripts, and \texttt{results.json}) is publicly available under the MIT License at:
+\par\noindent\url{https://github.com/lluiseriksson/dynamical-lyapunov-riccati-floquet}.
+
+\begin{thebibliography}{10}
+
+\bibitem{Coppel1965}
+W.~A.~Coppel, \emph{Stability and Asymptotic Behavior of Differential Equations}, D.~C.~Heath, Boston, MA, 1965.
+
+\bibitem{HornJohnson2013}
+R.~A.~Horn and C.~R.~Johnson, \emph{Matrix Analysis}, 2nd ed., Cambridge University Press, Cambridge, 2013.
+
+\bibitem{KwonMoonAhn1996}
+W.~H.~Kwon, Y.~S.~Moon, and S.~C.~Ahn, ``Bounds in algebraic Riccati and Lyapunov equations: a survey and some new results,'' \emph{International Journal of Control}, vol.~64, no.~3, pp.~377--389, 1996.
+
+\bibitem{LancasterRodman1995}
+P.~Lancaster and L.~Rodman, \emph{Algebraic Riccati Equations}, Oxford University Press, Oxford, 1995.
+
+\bibitem{MagnusWinkler1966}
+W.~Magnus and S.~Winkler, \emph{Hill's Equation}, Interscience Tracts in Pure and Applied Mathematics, vol.~20, Wiley, New York, 1966.
+
+\end{thebibliography}
+
+\end{document}

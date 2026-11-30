@@ -1,0 +1,166 @@
+{
+  "seed": 20262400,
+  "theorem_21": {
+    "random_trials": 200,
+    "max_violation": 0.0,
+    "rows": [
+      {
+        "name": "1 slow + 9 fast (skew=2.0)",
+        "tr_exact": 1.1377,
+        "lb_cl": 0.5,
+        "ub_cl": 50.0,
+        "lb_ours": 0.5549,
+        "ub_ours": 5.45,
+        "width_gain": 10.11,
+        "ub_gain": 9.17
+      },
+      {
+        "name": "1 slow + 9 fast (normal)",
+        "tr_exact": 5.45,
+        "lb_cl": 0.5,
+        "ub_cl": 50.0,
+        "lb_ours": 0.5549,
+        "ub_ours": 5.45,
+        "width_gain": 10.11,
+        "ub_gain": 9.17
+      },
+      {
+        "name": "Geometric spectrum (skew=1.5)",
+        "tr_exact": 3.2006,
+        "lb_cl": 0.25,
+        "ub_cl": 25.0,
+        "lb_ours": 1.0073,
+        "ub_ours": 19.0455,
+        "width_gain": 1.37,
+        "ub_gain": 1.31
+      }
+    ]
+  },
+  "theorem_31": {
+    "random_trials": 100,
+    "max_violation": 0.0,
+    "rows": [
+      {
+        "name": "1 unstable (+4) + 7 damped (-2)",
+        "tr_exact": 7.9315,
+        "cl_lb": 1.8885,
+        "cl_ub": 64.9848,
+        "tr_lb": 2.8062,
+        "tr_ub": 9.7756,
+        "width_gain": 9.05
+      },
+      {
+        "name": "2 unstable (+3) + 6 damped (-4)",
+        "tr_exact": 11.3651,
+        "cl_lb": 0.9848,
+        "cl_ub": 49.2982,
+        "tr_lb": 1.6977,
+        "tr_ub": 13.0632,
+        "width_gain": 4.25
+      },
+      {
+        "name": "Graded chain [-5..+3] (skew=1.2)",
+        "tr_exact": 11.7344,
+        "cl_lb": 0.7922,
+        "cl_ub": 49.2982,
+        "tr_lb": 3.3137,
+        "tr_ub": 25.0452,
+        "width_gain": 2.23
+      }
+    ]
+  },
+  "theorem_41": {
+    "random_trials": 150,
+    "max_violation": 0.0,
+    "rows": [
+      {
+        "name": "High-spectral normal (rho=0.92)",
+        "norm_A": 0.92,
+        "tr_exact": 65.104,
+        "lb_trivial_n": 10.0,
+        "lb_svmin": 65.104,
+        "lb_schur": 65.104,
+        "gain_vs_n": 6.51
+      },
+      {
+        "name": "Jordan-perturbed (rho=0.90, N=0.35)",
+        "norm_A": 1.239,
+        "tr_exact": 7277730128.068,
+        "lb_trivial_n": 10.0,
+        "lb_svmin": 14.824,
+        "lb_schur": 52.632,
+        "gain_vs_n": 5.26
+      },
+      {
+        "name": "Mixed modes [0.5..0.95] (N=0.25)",
+        "norm_A": 1.101,
+        "tr_exact": 758.322,
+        "lb_trivial_n": 10.0,
+        "lb_svmin": 11.57,
+        "lb_schur": 22.039,
+        "gain_vs_n": 2.2
+      }
+    ]
+  },
+  "theorem_51": {
+    "max_violation": 0.0,
+    "rows": [
+      {
+        "zeta": 0.35,
+        "w0": 3.0,
+        "eps": 2.5,
+        "Omega": 6.0,
+        "chi1_exact": -0.14208,
+        "chi2_exact": -0.55792,
+        "chi_lb_int": -0.62548,
+        "chi_ub_int": -0.07452,
+        "chi_ub_sup": 0.07384,
+        "chi_ub_raw": 3.66608,
+        "certified_stable": true,
+        "name": "Resonant stable (w0=3, eps=2.5, zeta=0.35)"
+      },
+      {
+        "zeta": 0.4,
+        "w0": 4.0,
+        "eps": 4.0,
+        "Omega": 8.0,
+        "chi1_exact": -0.15032,
+        "chi2_exact": -0.64968,
+        "chi_lb_int": -0.72791,
+        "chi_ub_int": -0.07209,
+        "chi_ub_sup": 0.10664,
+        "chi_ub_raw": 7.11106,
+        "certified_stable": true,
+        "name": "Strong-mod stable (w0=4, eps=4.0, zeta=0.40)"
+      },
+      {
+        "zeta": 0.35,
+        "w0": 3.0,
+        "eps": 6.5,
+        "Omega": 6.0,
+        "chi1_exact": 0.18597,
+        "chi2_exact": -0.88597,
+        "chi_lb_int": -1.27257,
+        "chi_ub_int": 0.57257,
+        "chi_ub_sup": 0.83975,
+        "chi_ub_raw": 3.67573,
+        "certified_stable": false,
+        "name": "Parametric unstable (w0=3, eps=6.5, zeta=0.35)"
+      },
+      {
+        "zeta": 0.35,
+        "w0": 3.0,
+        "eps": 3.0,
+        "Omega": 3.5,
+        "chi1_exact": -0.35,
+        "chi2_exact": -0.35,
+        "chi_lb_int": -0.68538,
+        "chi_ub_int": -0.01462,
+        "chi_ub_sup": 0.16101,
+        "chi_ub_raw": 3.66647,
+        "certified_stable": true,
+        "name": "Off-resonant (w0=3, eps=3.0, zeta=0.35, Om=3.5)"
+      }
+    ]
+  }
+}
