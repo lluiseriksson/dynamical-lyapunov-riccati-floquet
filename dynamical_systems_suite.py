@@ -258,13 +258,17 @@ def damped_hill_floquet(zeta: float, w0: float, eps: float, Omega: float) -> dic
     # Exact underdamped shifted frequency w_tilde(t)^2 = w(t)^2 - zeta^2
     wt_min = math.sqrt(w0 * w0 - eps - zeta * zeta)
     wt_max = math.sqrt(w0 * w0 + eps - zeta * zeta)
-    alpha_star = math.sqrt(wt_min * wt_max)
+    # True RMS minimax optimal scaling alpha* = sqrt((wt_min^2 + wt_max^2)/2)
+    alpha_star = math.sqrt(0.5 * (wt_min * wt_min + wt_max * wt_max))
 
     # Integral (1 / (2T)) int_0^T |alpha* - wt(t)^2 / alpha*| dt via 4000-point midpoint rule
     ts = (np.arange(4000) + 0.5) * (T / 4000.0)
     wt2 = w0 * w0 + eps * np.cos(Omega * ts) - zeta * zeta
     delta_int = 0.5 * float(np.mean(np.abs(alpha_star - wt2 / alpha_star)))
+    delta_rms = (wt_max * wt_max - wt_min * wt_min) / (4.0 * alpha_star)
     delta_sup = 0.5 * (wt_max - wt_min)
+    assert delta_int <= delta_rms + 1e-12
+    assert delta_rms <= delta_sup + 1e-12
 
     chi_ub_int = -zeta + delta_int
     chi_lb_int = -zeta - delta_int

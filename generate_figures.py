@@ -41,7 +41,7 @@ def make_figures() -> None:
     y = np.arange(3)
     for i, r in enumerate(r21):
         ax1.plot([r["lb_cl"], r["ub_cl"]], [i + 0.14, i + 0.14], color="#B45309", lw=3.0, alpha=0.7,
-                 label=r"Classical $\frac{n}{-2\underline{\mu}}, \frac{n}{-2\mu}$" if i == 0 else None)
+                 label=r"Classical $[n/(-2\mu_{\min}),\, n/(-2\mu_{\max})]$" if i == 0 else None)
         ax1.plot([r["lb_ours"], r["ub_ours"]], [i - 0.14, i - 0.14], color="#0B5394", lw=3.5,
                  label=r"Thm. 2.1 chord–Jensen ($10.1\times$)" if i == 0 else None)
         ax1.plot(r["tr_exact"], i, "ko", ms=5.5, zorder=5, label=r"Exact $\mathrm{Tr}(P)$" if i == 0 else None)
@@ -49,24 +49,24 @@ def make_figures() -> None:
     ax1.set_yticklabels(cats21)
     ax1.set_xlabel(r"Lyapunov solution trace $\mathrm{Tr}(P)$ ($n=10, Q=I$)")
     ax1.set_title("(a) Continuous Lyapunov trace enclosures")
-    ax1.set_ylim(-0.55, 2.75)
-    ax1.legend(loc="lower right", frameon=True, framealpha=0.92)
+    ax1.set_ylim(-0.55, 3.25)
+    ax1.legend(loc="upper right", frameon=True, framealpha=0.95)
     ax1.grid(True, axis="x", alpha=0.22)
 
     r31 = res["theorem_31"]["rows"]
     cats31 = ["1 unst. (+4)\n+7 damp. (-2)", "2 unst. (+3)\n+6 damp. (-4)", "Graded\n[-5..+3]"]
     for i, r in enumerate(r31):
         ax2.plot([r["cl_lb"], r["cl_ub"]], [i + 0.14, i + 0.14], color="#B45309", lw=3.0, alpha=0.7,
-                 label=r"Classical $n[p_{\min}, p_{\max}]$" if i == 0 else None)
+                 label=r"Classical $n[p_{\mathrm{lb}}, p_{\mathrm{ub}}]$" if i == 0 else None)
         ax2.plot([r["tr_lb"], r["tr_ub"]], [i - 0.14, i - 0.14], color="#0B5394", lw=3.5,
                  label=r"Thm. 3.1 coupled trace ($9.05\times$)" if i == 0 else None)
         ax2.plot(r["tr_exact"], i, "ko", ms=5.5, zorder=5, label=r"Exact $\mathrm{Tr}(P)$" if i == 0 else None)
     ax2.set_yticks(y)
     ax2.set_yticklabels(cats31)
-    ax2.set_xlabel(r"CARE stabilizing solution trace $\mathrm{Tr}(P)$ ($n=8$)")
+    ax2.set_xlabel(r"CARE trace $\mathrm{Tr}(P)$ ($n=8, S=I, Q=I$)")
     ax2.set_title("(b) Continuous Riccati trace enclosures")
-    ax2.set_ylim(-0.55, 2.75)
-    ax2.legend(loc="lower right", frameon=True, framealpha=0.92)
+    ax2.set_ylim(-0.55, 3.25)
+    ax2.legend(loc="upper right", frameon=True, framealpha=0.95)
     ax2.grid(True, axis="x", alpha=0.22)
 
     fig.tight_layout(w_pad=2.2)
@@ -106,18 +106,18 @@ def make_figures() -> None:
         c_lb_int.append(rr["chi_lb_int"])
         c_ub_sup.append(rr["chi_ub_sup"])
 
-    ax2.plot(eps_vals, c_ub_sup, "--", color="#D97706", lw=1.6, label=r"Thm. 5.1 sup-bound $-\zeta + \frac{\tilde{\omega}_{\max}-\tilde{\omega}_{\min}}{2}$")
-    ax2.plot(eps_vals, c_ub_int, "-", color="#0B5394", lw=2.2, label=r"Thm. 5.1 integral upper bound")
-    ax2.plot(eps_vals, c1_ex, "ko-", ms=3.2, lw=1.4, label=r"Exact Floquet $\chi_1$ (resonance $\Omega=2\omega_0$)")
+    ax2.plot(eps_vals, c_ub_sup, "--", color="#D97706", lw=1.6, label=r"Thm. 5.1 sup-bound $-\zeta + (\tilde{\omega}_{\max}-\tilde{\omega}_{\min})/2$")
+    ax2.plot(eps_vals, c_ub_int, "-", color="#0B5394", lw=2.2, label="Thm. 5.1 RMS integral upper bound")
+    ax2.plot(eps_vals, c1_ex, "ko-", ms=3.2, lw=1.4, label=r"Exact Floquet $\chi_1$ ($\Omega=2\omega_0$)")
     ax2.plot(eps_vals, c2_ex, "k:", lw=1.3, label=r"Exact Floquet $\chi_2$")
-    ax2.plot(eps_vals, c_lb_int, "-.", color="#0F766E", lw=1.6, label=r"Thm. 5.1 integral lower bound")
+    ax2.plot(eps_vals, c_lb_int, "-.", color="#0F766E", lw=1.6, label="Thm. 5.1 RMS integral lower bound")
     ax2.axhline(0.0, color="#B91C1C", lw=1.2, ls="--")
     ax2.fill_between(eps_vals, c_lb_int, c_ub_int, color="#0B5394", alpha=0.10)
     ax2.set_xlabel(r"Parametric modulation amplitude $\varepsilon$ ($\omega_0=3, \zeta=0.35$)")
     ax2.set_ylabel(r"Floquet Lyapunov exponents $\chi_1, \chi_2$")
     ax2.set_title("(b) Damped Mathieu Floquet envelope (raw Wazewski $= +3.67$)")
     ax2.set_ylim(-1.35, 0.95)
-    ax2.legend(loc="lower left", frameon=True, framealpha=0.92, fontsize=6.8)
+    ax2.legend(loc="lower left", frameon=True, framealpha=0.94, fontsize=6.9, labelspacing=0.4)
     ax2.grid(True, alpha=0.22)
 
     fig.tight_layout(w_pad=2.2)
